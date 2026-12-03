@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Next.js and build output
+.next/
+**/.next/
+dist/
+**/dist/
+coverage/
+**/coverage/
+playwright-report/
+test-results/
+
+# Local test artifacts
+web/e2e/.run/
+web/e2e/.capturas/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Local logs and TypeScript build metadata
+*.log
+*.tsbuildinfo

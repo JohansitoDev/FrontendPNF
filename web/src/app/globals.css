@@ -1,0 +1,222 @@
+@import "tailwindcss";
+
+/*
+ * Tokens de color (claro y oscuro). Contraste AA verificado: texto >= 4.5:1 sobre su fondo y bordes
+ * de campos (--input) >= 3:1. El tema lo fija la clase de <html> (`light` / `dark`), que el servidor
+ * escribe leyendo la cookie `sigap_theme`; sin clase («sistema») manda prefers-color-scheme.
+ * El bloque oscuro está repetido a propósito (media query + clase): CSS no permite compartirlo sin
+ * preprocesador y así no hace falta ningún script inline (CSP con nonce, ADR 0011).
+ */
+:root {
+  color-scheme: light;
+  --background: #ffffff;
+  --foreground: #0f172a;
+  --muted: #f1f5f9;
+  --muted-foreground: #475569;
+  --border: #cbd5e1;
+  --input: #64748b;
+  --primary: #1e40af;
+  --primary-foreground: #ffffff;
+  --destructive: #b91c1c;
+  --destructive-foreground: #ffffff;
+  --success: #166534;
+  --ring: #1d4ed8;
+  /* Lo crítico: tarjeta roja de acciones pendientes. */
+  --critical: #b91c1c;
+  --critical-foreground: #ffffff;
+  --danger-soft: #fef2f2;
+  --danger-soft-foreground: #7f1d1d;
+  --danger-border: #991b1b;
+  --success-soft: #f0fdf4;
+  --success-soft-foreground: #14532d;
+  --success-border: #166534;
+  --warning-soft: #fffbeb;
+  --warning-soft-foreground: #78350f;
+  --warning-border: #92400e;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    color-scheme: dark;
+    --background: #0b1220;
+    --foreground: #e2e8f0;
+    --muted: #162033;
+    --muted-foreground: #a3b1c6;
+    --border: #2b3a52;
+    --input: #8a9bb4;
+    --primary: #60a5fa;
+    --primary-foreground: #0b1220;
+    --destructive: #f87171;
+    --destructive-foreground: #0b1220;
+    --success: #4ade80;
+    --ring: #93c5fd;
+    --critical: #991b1b;
+    --critical-foreground: #ffffff;
+    --danger-soft: #3b1212;
+    --danger-soft-foreground: #fecaca;
+    --danger-border: #f87171;
+    --success-soft: #0f2a1a;
+    --success-soft-foreground: #bbf7d0;
+    --success-border: #4ade80;
+    --warning-soft: #33240a;
+    --warning-soft-foreground: #fde68a;
+    --warning-border: #fbbf24;
+  }
+}
+
+:root.dark {
+  color-scheme: dark;
+  --background: #0b1220;
+  --foreground: #e2e8f0;
+  --muted: #162033;
+  --muted-foreground: #a3b1c6;
+  --border: #2b3a52;
+  --input: #8a9bb4;
+  --primary: #60a5fa;
+  --primary-foreground: #0b1220;
+  --destructive: #f87171;
+  --destructive-foreground: #0b1220;
+  --success: #4ade80;
+  --ring: #93c5fd;
+  --critical: #991b1b;
+  --critical-foreground: #ffffff;
+  --danger-soft: #3b1212;
+  --danger-soft-foreground: #fecaca;
+  --danger-border: #f87171;
+  --success-soft: #0f2a1a;
+  --success-soft-foreground: #bbf7d0;
+  --success-border: #4ade80;
+  --warning-soft: #33240a;
+  --warning-soft-foreground: #fde68a;
+  --warning-border: #fbbf24;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-ring: var(--ring);
+  --color-critical: var(--critical);
+  --color-critical-foreground: var(--critical-foreground);
+  --color-danger-soft: var(--danger-soft);
+  --color-danger-soft-foreground: var(--danger-soft-foreground);
+  --color-danger-border: var(--danger-border);
+  --color-success-soft: var(--success-soft);
+  --color-success-soft-foreground: var(--success-soft-foreground);
+  --color-success-border: var(--success-border);
+  --color-warning-soft: var(--warning-soft);
+  --color-warning-soft-foreground: var(--warning-soft-foreground);
+  --color-warning-border: var(--warning-border);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: ui-sans-serif, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  /* Foco siempre visible para navegación por teclado. */
+  :focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+/*
+ * Movimiento. Las animaciones decorativas (entrada de página, esqueleto, giro del refresco) solo
+ * existen con `no-preference`. Las transiciones que informan (indicador de página activa, colores)
+ * duran 150 ms como máximo y se mantienen siempre (WCAG 2.3.3; decisión del 2026-12-03).
+ */
+@keyframes sigap-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sigap-enter {
+    animation: sigap-enter 150ms ease-out backwards;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Diálogo modal nativo (<dialog>): centrado y con fondo atenuado. */
+dialog.sigap-dialog {
+  margin: auto;
+  max-width: min(32rem, calc(100vw - 2rem));
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--background);
+  color: var(--foreground);
+  padding: 0;
+}
+dialog.sigap-dialog::backdrop {
+  background: rgb(2 6 23 / 0.6);
+}
+
+/* Tablas que pasan a tarjetas en móvil: cada celda lleva `data-label` con el nombre de su columna. */
+@media (max-width: 767px) {
+  table.sigap-stack,
+  table.sigap-stack tbody,
+  table.sigap-stack tr,
+  table.sigap-stack td {
+    display: block;
+  }
+  table.sigap-stack thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  table.sigap-stack tr {
+    border-top: 1px solid var(--border);
+    padding: 0.5rem 0;
+  }
+  table.sigap-stack tbody tr:first-child {
+    border-top: 0;
+  }
+  table.sigap-stack td {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    border: 0;
+    padding: 0.25rem 0.75rem;
+    text-align: right;
+  }
+  table.sigap-stack td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    text-align: left;
+    flex: none;
+  }
+  table.sigap-stack td[data-label=""]::before {
+    content: none;
+  }
+}

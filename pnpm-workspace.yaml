@@ -1,0 +1,6 @@
+# Motivo de las exclusiones de Semgrep: estos ajustes exigen pnpm >= 10.16, 10.21 y 10.26, y el
+# proyecto fija pnpm 10.4.1 (D19). Subir pnpm y adoptarlos queda pendiente (ADR 0012).
+# nosemgrep: pnpm-block-exotic-sub-dependencies, pnpm-minimum-release-age, pnpm-trust-policy
+packages:
+  - web
+  - packages/api-client

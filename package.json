@@ -1,0 +1,18 @@
+{
+  "name": "sigap-erp",
+  "version": "0.2.0",
+  "private": true,
+  "description": "SIGAP ERP: workspace web (Next.js BFF) y cliente de la API",
+  "engines": {
+    "node": ">=24"
+  },
+  "packageManager": "pnpm@10.4.1",
+  "scripts": {
+    "lint": "pnpm -r --if-present lint",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "test": "pnpm -r --if-present test",
+    "test:e2e": "bash web/e2e/run-local.sh",
+    "api-client:generate": "pnpm --filter @sigap/api-client generate",
+    "api-client:check": "pnpm --filter @sigap/api-client check"
+  }
+}
